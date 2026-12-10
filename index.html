@@ -1,0 +1,84 @@
+index.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secret Thoughts</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #10131f;
+      color: white;
+      text-align: center;
+      padding: 30px 16px;
+    }
+    .container {
+      max-width: 600px;
+      margin: 40px auto;
+    }
+    h1 { color: #b9a0ff; font-size: 36px; }
+    p { color: #c5c7d3; line-height: 1.6; }
+    textarea {
+      width: 100%;
+      min-height: 140px;
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid #555;
+      background: #202438;
+      color: white;
+      font-size: 16px;
+    }
+    button {
+      margin-top: 14px;
+      padding: 13px 24px;
+      border: 0;
+      border-radius: 25px;
+      background: #a78bfa;
+      color: #171326;
+      font-size: 16px;
+      font-weight: bold;
+    }
+    .note { font-size: 12px; }
+    .post {
+      margin-top: 20px;
+      padding: 18px;
+      background: #202438;
+      border-radius: 12px;
+      text-align: left;
+      overflow-wrap: anywhere;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Secret Thoughts 💜</h1>
+    <p>Your space. Your thoughts. Your identity stays private.</p>
+    <textarea id="thought" maxlength="1000"
+      placeholder="Write what's on your mind..."></textarea>
+    <br>
+    <button onclick="shareThought()">Share anonymously</button>
+    <p class="note">Demo only: posts are visible on this device, not globally.</p>
+    <h2>Community Thoughts</h2>
+    <div id="posts"></div>
+  </div>
+
+  <script>
+    function shareThought() {
+      const box = document.getElementById("thought");
+      const value = box.value.trim();
+      if (!value) {
+        alert("Write something first!");
+        return;
+      }
+      const post = document.createElement("div");
+      post.className = "post";
+      post.textContent = value;
+      document.getElementById("posts").prepend(post);
+      box.value = "";
+    }
+  </script>
+</body>
+</html>
