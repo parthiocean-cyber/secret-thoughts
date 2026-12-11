@@ -1,32 +1,211 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Secret Thoughts</title>
+<title>Secret Thoughts 🌊</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;padding:30px 16px;background:#10131f;color:white;font-family:Arial;text-align:center}
-.container{max-width:600px;margin:40px auto}
-h1{color:#b9a0ff;font-size:36px}
-p{color:#c5c7d3;line-height:1.6}
-textarea{width:100%;min-height:140px;padding:16px;border-radius:12px;border:1px solid #555;background:#202438;color:white;font-size:16px}
-button{margin-top:14px;padding:13px 24px;border:0;border-radius:25px;background:#a78bfa;color:#171326;font-size:16px;font-weight:bold}
-.post{margin-top:20px;padding:18px;background:#202438;border-radius:12px;text-align:left;overflow-wrap:anywhere}
+
+body{
+ margin:0;
+ background:#071c35;
+ color:white;
+ font-family:Arial,sans-serif;
+ text-align:center;
+}
+
+.container{
+ max-width:650px;
+ margin:auto;
+ padding:35px 16px;
+}
+
+h1{
+ color:#d9c7ff;
+ font-size:36px;
+}
+
+p{color:#c5d9ed;line-height:1.6}
+
+.ocean{
+ position:relative;
+ overflow:hidden;
+ min-height:330px;
+ margin:25px 0;
+ border-radius:22px;
+ background:linear-gradient(180deg,#123e69,#087e9b,#19a6ae);
+ border:1px solid #4c9ebc;
+ padding:25px 12px;
+}
+
+.ocean:before,.ocean:after{
+ content:"";
+ position:absolute;
+ width:180%;
+ height:100px;
+ left:-40%;
+ border-radius:50%;
+ background:#65d5d1;
+ opacity:.15;
+ animation:wave 7s ease-in-out infinite alternate;
+}
+
+.ocean:before{top:65%}
+.ocean:after{top:78%;animation-delay:2s}
+
+@keyframes wave{
+ from{transform:translateX(-5%)}
+ to{transform:translateX(5%)}
+}
+
+.bottles{
+ position:relative;
+ z-index:1;
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ gap:20px;
+ padding:20px 5px;
+}
+
+.bottle{
+ background:transparent;
+ border:0;
+ font-size:43px;
+ cursor:pointer;
+ padding:8px;
+ animation:float 3s ease-in-out infinite alternate;
+}
+
+.bottle:nth-child(even){animation-delay:1s}
+.bottle:active{transform:scale(.9)}
+
+@keyframes float{
+ from{transform:translateY(0) rotate(-8deg)}
+ to{transform:translateY(-13px) rotate(8deg)}
+}
+
+.discover{
+ background:#f4d5a0;
+ color:#30203a;
+ border:0;
+ border-radius:30px;
+ padding:15px 25px;
+ font-size:16px;
+ font-weight:bold;
+ cursor:pointer;
+ margin:10px;
+}
+
+.reveal{
+ display:none;
+ background:#fff9e9;
+ color:#27364b;
+ padding:25px;
+ margin:20px 0;
+ border-radius:16px;
+ font-size:18px;
+ line-height:1.6;
+ overflow-wrap:anywhere;
+}
+
+textarea{
+ width:100%;
+ min-height:130px;
+ padding:16px;
+ border-radius:12px;
+ border:1px solid #55718e;
+ background:#152d48;
+ color:white;
+ font-size:16px;
+}
+
+textarea::placeholder{color:#aabbd0}
+
+.share{
+ background:#b9a0ff;
+ color:#171326;
+ border:0;
+ border-radius:25px;
+ padding:14px 24px;
+ margin-top:12px;
+ font-weight:bold;
+ font-size:16px;
+ cursor:pointer;
+}
+
+button:disabled{opacity:.5}
+
+.post{
+ margin-top:14px;
+ padding:18px;
+ background:#152d48;
+ border-radius:12px;
+ text-align:left;
+ overflow-wrap:anywhere;
+}
+
 .note{font-size:12px}
+
+h2{color:#d9c7ff}
+
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{
+  animation:none!important;
+ }
+}
 </style>
 </head>
+
 <body>
 <div class="container">
+
 <h1>Secret Thoughts 💜</h1>
-<p>Your space. Your thoughts. Your identity stays private.</p>
-<textarea id="thought" maxlength="1000" placeholder="Write what's on your mind..."></textarea>
+
+<p>
+A thousand strangers. A million untold stories.
+Your identity stays private.
+</p>
+
+<h2>🌊 Ocean of Thoughts</h2>
+<p>Every bottle carries someone's secret. Open one.</p>
+
+<div class="ocean">
+ <div class="bottles" id="bottles">
+  🌊
+ </div>
+ <button class="discover" onclick="openRandom()">
+  🍾 Open a Random Bottle
+ </button>
+</div>
+
+<div class="reveal" id="reveal">
+ <p>Someone's secret message:</p>
+ <div id="message"></div>
+ <button class="discover" onclick="openRandom()">
+  Open Another Bottle
+ </button>
+</div>
+
+<h2>Leave Your Thought 💌</h2>
+
+<textarea id="thought" maxlength="1000"
+placeholder="Write what's on your mind..."></textarea>
+
 <br>
-<button id="shareButton" onclick="shareThought()">Share anonymously</button>
+
+<button class="share" id="shareButton"
+onclick="shareThought()">
+Share anonymously
+</button>
+
 <p id="status" class="note">Connecting...</p>
-<h2>Community Thoughts</h2>
+
+<h2>Community Thoughts 💜</h2>
 <div id="posts"></div>
+
 </div>
 
 <script>
@@ -39,23 +218,74 @@ const headers={
  "Content-Type":"application/json"
 };
 
+let messages=[];
+
+function showBottle(message){
+ const reveal=document.getElementById("reveal");
+ document.getElementById("message").textContent=message;
+ reveal.style.display="block";
+ reveal.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+function openRandom(){
+ if(!messages.length){
+  alert("No messages available yet. Be the first to share!");
+  return;
+ }
+
+ const item=messages[Math.floor(Math.random()*messages.length)];
+ showBottle(item.content);
+}
+
+function createBottles(){
+ const box=document.getElementById("bottles");
+ box.replaceChildren();
+
+ const count=Math.min(messages.length,20);
+
+ for(let i=0;i<count;i++){
+  const button=document.createElement("button");
+  button.className="bottle";
+  button.type="button";
+  button.textContent="🍾";
+  button.setAttribute("aria-label","Open a message bottle");
+
+  button.onclick=()=>{
+   showBottle(messages[i].content);
+  };
+
+  box.appendChild(button);
+ }
+}
+
 async function loadPosts(){
  const status=document.getElementById("status");
  const box=document.getElementById("posts");
+
  try{
-  const r=await fetch(URL+"/rest/v1/posts?select=content,created_at&order=created_at.desc&limit=50",{headers});
-  if(!r.ok) throw Error();
+  const r=await fetch(
+   URL+"/rest/v1/posts?select=content,created_at&order=created_at.desc&limit=50",
+   {headers}
+  );
+
+  if(!r.ok)throw Error();
+
   const data=await r.json();
+  messages=data;
+
+  createBottles();
   box.replaceChildren();
+
   data.forEach(item=>{
    const div=document.createElement("div");
    div.className="post";
    div.textContent=item.content;
    box.appendChild(div);
   });
-  status.textContent="Community thoughts 💜";
+
+  status.textContent="Ocean connected 💜";
  }catch(e){
-  status.textContent="Unable to load posts. Please try again.";
+  status.textContent="Unable to load thoughts. Please try again.";
  }
 }
 
@@ -64,26 +294,42 @@ async function shareThought(){
  const button=document.getElementById("shareButton");
  const status=document.getElementById("status");
  const value=input.value.trim();
- if(!value){alert("Write something first!");return;}
+
+ if(!value){
+  alert("Write something first!");
+  return;
+ }
+
  button.disabled=true;
  status.textContent="Sharing...";
+
  try{
   const r=await fetch(URL+"/rest/v1/posts",{
    method:"POST",
    headers:{...headers,Prefer:"return=minimal"},
-   body:JSON.stringify({content:value,category:"General"})
+   body:JSON.stringify({
+    content:value,
+    category:"General"
+   })
   });
-  if(!r.ok) throw Error();
+
+  if(!r.ok)throw Error();
+
   input.value="";
-  status.textContent="Shared anonymously 💜";
+  document.getElementById("reveal").style.display="none";
+  status.textContent="Your thought is floating into the ocean 💜";
+
   await loadPosts();
+
  }catch(e){
   status.textContent="Could not share. Please try again.";
  }finally{
   button.disabled=false;
  }
 }
+
 loadPosts();
 </script>
+
 </body>
 </html>
