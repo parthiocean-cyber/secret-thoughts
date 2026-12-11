@@ -6,114 +6,46 @@
 <title>Secret Thoughts — Message in a Bottle</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#061a30;color:white;
- font-family:Arial,sans-serif;text-align:center;overflow-x:hidden
-}
+body{margin:0;background:#061a30;color:white;font-family:Arial,sans-serif;text-align:center;overflow-x:hidden}
 header{padding:30px 15px 12px}
 h1{font-size:34px;margin:8px 0;color:#b8f5ff}
 .subtitle{color:#b9dce8;font-size:14px}
-.ocean{
- position:relative;min-height:510px;overflow:hidden;
- background:linear-gradient(180deg,#092d50,#075b78 65%,#087d91);
- padding:25px 15px 35px
-}
-.wave{
- position:absolute;width:180%;height:180px;left:-40%;
- border-radius:45%;background:rgba(91,220,229,.12);
- animation:wave 10s linear infinite;pointer-events:none
-}
+.ocean{position:relative;min-height:510px;overflow:hidden;background:linear-gradient(180deg,#092d50,#075b78 65%,#087d91);padding:25px 15px 35px}
+.wave{position:absolute;width:180%;height:180px;left:-40%;border-radius:45%;background:rgba(91,220,229,.12);animation:wave 10s linear infinite;pointer-events:none}
 .wave.one{top:65%}
 .wave.two{top:75%;animation-duration:14s;opacity:.6}
-@keyframes wave{
- to{transform:translateX(10%) rotate(360deg)}
-}
-.bottle-area{
- position:relative;z-index:2;max-width:600px;
- margin:15px auto;min-height:300px;
- display:grid;grid-template-columns:repeat(4,1fr);
- align-items:center;justify-items:center;gap:14px
-}
-.bottle{
- border:0;background:rgba(255,255,255,.10);
- border-radius:22px;padding:12px 8px;color:white;
- font-size:37px;cursor:pointer;
- animation:float 3s ease-in-out infinite;
- transition:background .2s
-}
+@keyframes wave{to{transform:translateX(10%) rotate(360deg)}}
+.bottle-area{position:relative;z-index:2;max-width:600px;margin:15px auto;min-height:300px;display:grid;grid-template-columns:repeat(4,1fr);align-items:center;justify-items:center;gap:14px}
+.bottle{border:0;background:rgba(255,255,255,.10);border-radius:22px;padding:12px 8px;color:white;font-size:37px;cursor:pointer;animation:float 3s ease-in-out infinite;transition:background .2s}
 .bottle:nth-child(even){animation-delay:1s}
 .bottle:hover{background:rgba(255,255,255,.23)}
-@keyframes float{
- 0%,100%{translate:0 0}
- 50%{translate:0 -13px}
-}
-.bottle.opening{
- animation:bottleOpen .9s ease-in-out forwards;
- pointer-events:none
-}
-@keyframes bottleOpen{
- 0%{transform:scale(1) rotate(0)}
- 25%{transform:scale(1.3) rotate(-15deg)}
- 50%{transform:scale(1.5) rotate(15deg)}
- 75%{transform:scale(1.8) rotate(-8deg)}
- 100%{transform:scale(.2) translateY(-100px);opacity:0}
-}
-.panel{
- position:relative;z-index:3;max-width:500px;
- margin:0 auto;background:rgba(3,25,48,.72);
- border:1px solid rgba(255,255,255,.16);
- border-radius:20px;padding:20px
-}
-select,textarea{
- width:100%;padding:13px;border:0;border-radius:10px;
- margin:8px 0;background:#f4fbff;color:#102c40;
- font-size:15px
-}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -13px}}
+.bottle.opening{animation:bottleOpen .9s ease-in-out forwards;pointer-events:none}
+@keyframes bottleOpen{0%{transform:scale(1) rotate(0)}25%{transform:scale(1.3) rotate(-15deg)}50%{transform:scale(1.5) rotate(15deg)}75%{transform:scale(1.8) rotate(-8deg)}100%{transform:scale(.2) translateY(-100px);opacity:0}}
+.panel{position:relative;z-index:3;max-width:500px;margin:0 auto;background:rgba(3,25,48,.72);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:20px}
+select,textarea{width:100%;padding:13px;border:0;border-radius:10px;margin:8px 0;background:#f4fbff;color:#102c40;font-size:15px}
 textarea{height:105px;resize:vertical}
-button.action{
- border:0;border-radius:30px;padding:13px 22px;
- background:#a9f1ed;color:#07364b;font-size:15px;
- font-weight:bold;cursor:pointer;margin:7px 3px
-}
-button.action:disabled{opacity:.5}
+button.action{border:0;border-radius:30px;padding:13px 22px;background:#a9f1ed;color:#07364b;font-size:15px;font-weight:bold;cursor:pointer;margin:7px 3px}
+button.action:disabled{opacity:.5;cursor:not-allowed}
 #status{font-size:13px;color:#bcecf1;min-height:20px}
-.modal{
- display:none;position:fixed;inset:0;z-index:10;
- background:rgba(0,0,0,.82);align-items:center;
- justify-content:center;padding:20px
-}
-.modal-card{
- width:100%;max-width:420px;
- background:linear-gradient(145deg,#f5ffff,#d9f5f5);
- color:#12364a;border-radius:22px;padding:28px 22px;
- box-shadow:0 15px 50px #0008
-}
+.modal{display:none;position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.82);align-items:center;justify-content:center;padding:20px}
+.modal-card{width:100%;max-width:420px;background:linear-gradient(145deg,#f5ffff,#d9f5f5);color:#12364a;border-radius:22px;padding:28px 22px;box-shadow:0 15px 50px #0008;max-height:90vh;overflow-y:auto}
 .modal-card.reveal{animation:letterReveal .8s cubic-bezier(.2,.8,.2,1)}
-@keyframes letterReveal{
- 0%{opacity:0;transform:translateY(60px) scale(.6) rotate(-5deg)}
- 70%{opacity:1;transform:translateY(-8px) scale(1.04) rotate(2deg)}
- 100%{opacity:1;transform:translateY(0) scale(1) rotate(0)}
-}
+@keyframes letterReveal{0%{opacity:0;transform:translateY(60px) scale(.6) rotate(-5deg)}70%{opacity:1;transform:translateY(-8px) scale(1.04) rotate(2deg)}100%{opacity:1;transform:translateY(0) scale(1) rotate(0)}}
 .letter-icon{font-size:48px;animation:glow 1.5s infinite alternate}
-@keyframes glow{
- from{filter:drop-shadow(0 0 2px #e3ae42)}
- to{filter:drop-shadow(0 0 15px #e3ae42)}
-}
-#messageText{
- font-size:21px;line-height:1.5;overflow-wrap:anywhere;
- animation:textReveal 1s .35s both
-}
-@keyframes textReveal{
- from{opacity:0;transform:translateY(12px)}
- to{opacity:1;transform:translateY(0)}
-}
+@keyframes glow{from{filter:drop-shadow(0 0 2px #e3ae42)}to{filter:drop-shadow(0 0 15px #e3ae42)}}
+#messageText{font-size:21px;line-height:1.5;overflow-wrap:anywhere;animation:textReveal 1s .35s both}
+@keyframes textReveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 .modal-card h2{color:#08788a}
 #messageCategory{color:#168092;font-size:13px}
+.reaction-title{font-size:14px;color:#356477;margin:22px 0 10px}
+.reactions{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.reaction-btn{background:#e4f6f5;border:1px solid #b9dedd;border-radius:13px;padding:10px 3px;color:#17465a;cursor:pointer;font-size:23px}
+.reaction-btn span{display:block;font-size:12px;margin-top:5px}
+.reaction-btn:disabled{opacity:.5;cursor:not-allowed}
+#reactionStatus{font-size:12px;color:#168092;min-height:18px;margin-top:9px}
 footer{padding:20px;color:#9fcbd5;font-size:12px}
-@media(max-width:400px){
- .bottle-area{grid-template-columns:repeat(3,1fr)}
- h1{font-size:29px}
-}
+@media(max-width:400px){.bottle-area{grid-template-columns:repeat(3,1fr)}h1{font-size:29px}}
 </style>
 </head>
 <body>
@@ -121,19 +53,14 @@ footer{padding:20px;color:#9fcbd5;font-size:12px}
 <header>
  <div style="font-size:38px">🌊 🍾 🌊</div>
  <h1>Secret Thoughts</h1>
- <div class="subtitle">
- Somewhere in the world, someone has a thought to share.
- </div>
+ <div class="subtitle">Somewhere in the world, someone has a thought to share.</div>
 </header>
 
 <section class="ocean">
  <div class="wave one"></div>
  <div class="wave two"></div>
-
  <h2 style="position:relative;z-index:2">Explore the ocean</h2>
- <p style="position:relative;z-index:2;color:#d2f5f8">
- Tap any floating bottle. A stranger's message is waiting.
- </p>
+ <p style="position:relative;z-index:2;color:#d2f5f8">Tap any floating bottle. A stranger's message is waiting.</p>
 
  <div class="bottle-area" id="bottleArea">
   <div style="grid-column:1/-1">Loading bottles... 🌊</div>
@@ -149,17 +76,9 @@ footer{padding:20px;color:#9fcbd5;font-size:12px}
    <option value="secret">Secret 🤫</option>
    <option value="motivation">Motivation ✨</option>
   </select>
-
-  <textarea id="content" maxlength="500"
-   placeholder="Write something you wish the world could hear..."></textarea>
-
-  <button class="action" id="sendBtn" onclick="sendMessage()">
-   Release your bottle 🍾
-  </button>
-
-  <button class="action" onclick="discoverBottle()">
-   Find a random bottle 🌊
-  </button>
+  <textarea id="content" maxlength="500" placeholder="Write something you wish the world could hear..."></textarea>
+  <button class="action" id="sendBtn" onclick="sendMessage()">Release your bottle 🍾</button>
+  <button class="action" onclick="discoverBottle()">Find a random bottle 🌊</button>
   <div id="status"></div>
  </div>
 </section>
@@ -170,34 +89,40 @@ footer{padding:20px;color:#9fcbd5;font-size:12px}
   <h2>A message from a stranger</h2>
   <p id="messageText"></p>
   <p id="messageCategory"></p>
+
+  <div class="reaction-title">How did this message make you feel?</div>
+  <div class="reactions">
+   <button class="reaction-btn" data-reaction="love" onclick="react('love')">❤️<span>Love <b id="count-love">0</b></span></button>
+   <button class="reaction-btn" data-reaction="touched" onclick="react('touched')">🥹<span>Touched <b id="count-touched">0</b></span></button>
+   <button class="reaction-btn" data-reaction="hug" onclick="react('hug')">🤗<span>Hug <b id="count-hug">0</b></span></button>
+   <button class="reaction-btn" data-reaction="inspired" onclick="react('inspired')">✨<span>Inspired <b id="count-inspired">0</b></span></button>
+  </div>
+  <div id="reactionStatus"></div>
   <button class="action" onclick="closeMessage()">Close</button>
  </div>
 </div>
 
-<footer>
- Anonymous thoughts. One ocean. A million stories. 🌍
-</footer>
+<footer>Anonymous thoughts. One ocean. A million stories. 🌍</footer>
 
 <script>
-const SUPABASE_URL =
- "https://jncrixgmurttfudegcpb.supabase.co";
-const SUPABASE_KEY =
- "sb_publishable_6fJotF1EoaaZzb9QeVeW8Q_24k0gj6I";
+const SUPABASE_URL="https://jncrixgmurttfudegcpb.supabase.co";
+const SUPABASE_KEY="sb_publishable_6fJotF1EoaaZzb9QeVeW8Q_24k0gj6I";
 
-const headers = {
+const headers={
  "apikey":SUPABASE_KEY,
  "Authorization":"Bearer "+SUPABASE_KEY,
  "Content-Type":"application/json"
 };
 
 let messages=[];
+let currentMessage=null;
+let reactedPosts=new Set();
 
 async function loadMessages(){
  const area=document.getElementById("bottleArea");
  try{
   const response=await fetch(
-   SUPABASE_URL+
-   "/rest/v1/posts?select=id,category,content&order=id.desc&limit=1000",
+   SUPABASE_URL+"/rest/v1/posts?select=id,category,content&order=id.desc&limit=1000",
    {headers:headers}
   );
   const body=await response.text();
@@ -205,8 +130,7 @@ async function loadMessages(){
   messages=body?JSON.parse(body):[];
   renderBottles();
  }catch(error){
-  area.innerHTML=
-   '<div style="grid-column:1/-1">Could not load bottles. Please refresh.</div>';
+  area.innerHTML='<div style="grid-column:1/-1">Could not load bottles. Please refresh.</div>';
   console.error(error);
  }
 }
@@ -215,11 +139,9 @@ function renderBottles(){
  const area=document.getElementById("bottleArea");
  area.innerHTML="";
  if(!messages.length){
-  area.innerHTML=
-   '<div style="grid-column:1/-1">The ocean is waiting for its first messages. 🍾</div>';
+  area.innerHTML='<div style="grid-column:1/-1">The ocean is waiting for its first messages. 🍾</div>';
   return;
  }
-
  const count=Math.min(messages.length,12);
  for(let i=0;i<count;i++){
   const bottle=document.createElement("button");
@@ -227,35 +149,104 @@ function renderBottles(){
   bottle.type="button";
   bottle.textContent="🍾";
   bottle.setAttribute("aria-label","Open a message bottle");
-
   bottle.onclick=()=>{
    bottle.classList.add("opening");
    setTimeout(()=>openMessage(messages[i]),850);
   };
-
   area.appendChild(bottle);
  }
 }
 
-function openMessage(message){
- document.getElementById("messageText").textContent=
-  message.content||"A message from the ocean.";
- document.getElementById("messageCategory").textContent=
-  "Category: "+(message.category||"general");
+async function openMessage(message){
+ currentMessage=message;
+ document.getElementById("messageText").textContent=message.content||"A message from the ocean.";
+ document.getElementById("messageCategory").textContent="Category: "+(message.category||"general");
+ document.getElementById("reactionStatus").textContent="";
+ updateReactionButtons();
 
  const modal=document.getElementById("messageModal");
  const card=document.getElementById("modalCard");
-
  modal.style.display="flex";
  card.classList.remove("reveal");
  void card.offsetWidth;
  card.classList.add("reveal");
+
+ await loadReactionCounts(message.id);
+}
+
+async function loadReactionCounts(postId){
+ const names=["love","touched","hug","inspired"];
+ names.forEach(name=>{
+  document.getElementById("count-"+name).textContent="…";
+ });
+ try{
+  const response=await fetch(
+   SUPABASE_URL+"/rest/v1/reactions?select=reaction&post_id=eq."+encodeURIComponent(postId),
+   {headers:headers}
+  );
+  const body=await response.text();
+  if(!response.ok)throw new Error(body||"Could not load reactions");
+  const rows=body?JSON.parse(body):[];
+  const counts={love:0,touched:0,hug:0,inspired:0};
+  rows.forEach(row=>{
+   if(Object.prototype.hasOwnProperty.call(counts,row.reaction)){
+    counts[row.reaction]++;
+   }
+  });
+  names.forEach(name=>{
+   document.getElementById("count-"+name).textContent=counts[name];
+  });
+ }catch(error){
+  console.error(error);
+  names.forEach(name=>{
+   document.getElementById("count-"+name).textContent="—";
+  });
+  document.getElementById("reactionStatus").textContent="Could not load reaction counts.";
+ }
+ updateReactionButtons();
+}
+
+function updateReactionButtons(){
+ const alreadyReacted=currentMessage&&reactedPosts.has(String(currentMessage.id));
+ document.querySelectorAll(".reaction-btn").forEach(button=>{
+  button.disabled=!!alreadyReacted;
+ });
+}
+
+async function react(type){
+ if(!currentMessage)return;
+ if(reactedPosts.has(String(currentMessage.id)))return;
+
+ const status=document.getElementById("reactionStatus");
+ const buttons=document.querySelectorAll(".reaction-btn");
+ buttons.forEach(button=>button.disabled=true);
+ status.textContent="Sending your reaction... ❤️";
+
+ try{
+  const response=await fetch(SUPABASE_URL+"/rest/v1/reactions",{
+   method:"POST",
+   headers:{...headers,"Prefer":"return=minimal"},
+   body:JSON.stringify({
+    post_id:currentMessage.id,
+    reaction:type
+   })
+  });
+  const body=await response.text();
+  if(!response.ok)throw new Error(body||"Could not save reaction");
+
+  reactedPosts.add(String(currentMessage.id));
+  status.textContent="Your reaction has been shared! ❤️";
+  await loadReactionCounts(currentMessage.id);
+ }catch(error){
+  console.error(error);
+  status.textContent="Could not save. Please try again.";
+  updateReactionButtons();
+ }
 }
 
 function discoverBottle(){
  if(!messages.length){
-  document.getElementById("status").textContent=
-   "No messages yet. Try again in a moment.";
+  document.getElementById("status").textContent="No messages yet. Try again in a moment.";
   return;
  }
  const random=messages[Math.floor(Math.random()*messages.length)];
@@ -285,22 +276,17 @@ async function sendMessage(){
  status.textContent="Sending your bottle into the ocean... 🌊";
 
  try{
-  const response=await fetch(
-   SUPABASE_URL+"/rest/v1/posts",
-   {
-    method:"POST",
-    headers:{...headers,"Prefer":"return=minimal"},
-    body:JSON.stringify({category:category,content:content})
-   }
-  );
-
+  const response=await fetch(SUPABASE_URL+"/rest/v1/posts",{
+   method:"POST",
+   headers:{...headers,"Prefer":"return=minimal"},
+   body:JSON.stringify({category:category,content:content})
+  });
   const body=await response.text();
   if(!response.ok)throw new Error(body||"Could not send message");
 
   document.getElementById("content").value="";
   status.textContent="Your bottle has been released! 🍾";
   await loadMessages();
-
  }catch(error){
   console.error(error);
   status.textContent="Could not send. Please try again.";
