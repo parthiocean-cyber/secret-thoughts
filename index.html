@@ -16,7 +16,17 @@ h1{font-size:34px;margin:8px 0;color:#b8f5ff}
 .wave.two{top:75%;animation-duration:14s;opacity:.6}
 @keyframes wave{to{transform:translateX(10%) rotate(360deg)}}
 .bottle-area{position:relative;z-index:2;max-width:600px;margin:15px auto;min-height:300px;display:grid;grid-template-columns:repeat(4,1fr);align-items:center;justify-items:center;gap:14px}
-.bottle{border:0;background:rgba(255,255,255,.10);border-radius:22px;padding:12px 8px;color:white;font-size:37px;cursor:pointer;animation:float 3s ease-in-out infinite;transition:background .2s}
+.bottle{
+ border:0;
+ background:rgba(255,255,255,.10);
+ border-radius:22px;
+ padding:12px 8px;
+ color:white;
+ font-size:37px;
+ cursor:pointer;
+ animation: bottleFloat 4s ease-in-out infinite;
+ transition:background .2s;
+}
 .bottle:nth-child(even){animation-delay:1s}
 .bottle:hover{background:rgba(255,255,255,.23)}
 @keyframes float{0%,100%{translate:0 0}50%{translate:0 -13px}}
