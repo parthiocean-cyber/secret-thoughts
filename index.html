@@ -2,214 +2,260 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Message in a Bottle 🌊</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secret Thoughts — Message in a Bottle</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;font-family:Arial,sans-serif;color:white;
- text-align:center;min-height:100vh;
- background:linear-gradient(180deg,#07172e,#075477,#00a6a6);
+ margin:0;background:#061a30;color:#fff;
+ font-family:Arial,sans-serif;text-align:center;
+ overflow-x:hidden;
 }
-header{padding:30px 15px}
-h1{font-size:32px;margin:5px}
-.subtitle{color:#c5f7f5}
+header{padding:30px 15px 12px}
+h1{font-size:34px;margin:8px 0;color:#b8f5ff}
+.subtitle{color:#b9dce8;font-size:14px}
 .ocean{
- position:relative;height:240px;overflow:hidden;
- background:linear-gradient(#087b9c,#003b68);
- border-top:2px solid #55d9d1;
- border-bottom:2px solid #55d9d1;
+ position:relative;min-height:510px;overflow:hidden;
+ background:linear-gradient(180deg,#092d50,#075b78 65%,#087d91);
+ padding:25px 15px 35px;
 }
 .wave{
- position:absolute;width:200%;height:130px;
- left:-50%;top:40px;border-radius:45%;
- background:#ffffff19;animation:wave 10s linear infinite;
+ position:absolute;width:180%;height:180px;
+ left:-40%;border-radius:45%;
+ background:rgba(91,220,229,.12);
+ animation:wave 10s linear infinite;
+ pointer-events:none;
 }
-.wave.two{top:90px;animation-duration:14s}
-@keyframes wave{to{transform:rotate(360deg)}}
-.bottle{position:absolute;font-size:38px;
- animation:float 4s ease-in-out infinite}
-.b1{left:12%;top:70px}
-.b2{left:40%;top:145px;animation-delay:1s}
-.b3{left:70%;top:65px;animation-delay:2s}
-.b4{left:88%;top:150px}
+.wave.one{top:65%;transform:rotate(-5deg)}
+.wave.two{top:75%;animation-duration:14s;opacity:.6}
+@keyframes wave{to{transform:translateX(10%) rotate(360deg)}}
+.bottle-area{
+ position:relative;z-index:2;
+ max-width:600px;margin:15px auto;
+ min-height:300px;
+ display:grid;grid-template-columns:repeat(4,1fr);
+ align-items:center;justify-items:center;gap:14px;
+}
+.bottle{
+ border:0;background:rgba(255,255,255,.10);
+ border-radius:22px;padding:12px 8px;
+ color:white;font-size:37px;cursor:pointer;
+ animation:float 3s ease-in-out infinite;
+ transition:transform .2s,background .2s;
+}
+.bottle:nth-child(even){animation-delay:1s}
+.bottle:hover{transform:scale(1.15);background:rgba(255,255,255,.23)}
 @keyframes float{
- 50%{transform:translateY(-20px) rotate(12deg)}
+ 0%,100%{translate:0 0}
+ 50%{translate:0 -13px}
 }
-.container{max-width:500px;margin:25px auto;padding:15px}
-.card{
- background:#ffffff17;border:1px solid #ffffff35;
- border-radius:20px;padding:22px;margin-bottom:20px;
+.panel{
+ position:relative;z-index:3;
+ max-width:500px;margin:0 auto;
+ background:rgba(3,25,48,.72);
+ border:1px solid rgba(255,255,255,.16);
+ border-radius:20px;padding:20px;
 }
-textarea,select{
- width:100%;padding:14px;border:0;border-radius:12px;
- font-size:16px;margin:8px 0;color:#18334b;
+select,textarea{
+ width:100%;padding:13px;border:0;border-radius:10px;
+ margin:8px 0;background:#f4fbff;color:#102c40;
+ font-size:15px;
 }
-textarea{height:110px;resize:vertical}
-button{
- background:#ffe49a;color:#12334b;border:0;
- padding:14px 22px;border-radius:30px;
- font-weight:bold;font-size:15px;margin-top:12px;
- cursor:pointer;
+textarea{height:105px;resize:vertical}
+button.action{
+ border:0;border-radius:30px;padding:13px 22px;
+ background:#a9f1ed;color:#07364b;font-size:15px;
+ font-weight:bold;cursor:pointer;margin:7px 3px;
 }
-button:disabled{opacity:.5}
-#message{font-size:19px;line-height:1.6;color:#fff3c5}
-.small{font-size:12px;color:#d1eeee}
-#status{min-height:20px}
-footer{padding:25px;color:#c8eeee;font-size:12px}
+button.action:disabled{opacity:.5}
+#status{font-size:13px;color:#bcecf1;min-height:20px}
+.modal{
+ display:none;position:fixed;inset:0;z-index:10;
+ background:rgba(0,0,0,.78);align-items:center;
+ justify-content:center;padding:20px;
+}
+.modal-card{
+ width:100%;max-width:420px;background:#f4fbff;
+ color:#12364a;border-radius:22px;padding:28px 22px;
+ box-shadow:0 15px 50px #0008;
+}
+.modal-card h2{color:#08788a}
+#messageText{font-size:21px;line-height:1.5;overflow-wrap:anywhere}
+#messageCategory{color:#168092;font-size:13px}
+footer{padding:20px;color:#9fcbd5;font-size:12px}
+@media(max-width:400px){
+ .bottle-area{grid-template-columns:repeat(3,1fr)}
+ h1{font-size:29px}
+}
 </style>
 </head>
 <body>
 
 <header>
-<h1>🌊 Message in a Bottle</h1>
-<p class="subtitle">Somewhere in this world, someone is waiting to be heard.</p>
+ <div style="font-size:38px">🌊 🍾 🌊</div>
+ <h1>Secret Thoughts</h1>
+ <div class="subtitle">Somewhere in the world, someone has a thought to share.</div>
 </header>
 
 <section class="ocean">
-<div class="wave"></div>
-<div class="wave two"></div>
-<div class="bottle b1">🍾</div>
-<div class="bottle b2">🍾</div>
-<div class="bottle b3">🍾</div>
-<div class="bottle b4">🍾</div>
+ <div class="wave one"></div>
+ <div class="wave two"></div>
+
+ <h2 style="position:relative;z-index:2">Explore the ocean</h2>
+ <p style="position:relative;z-index:2;color:#d2f5f8">
+ Tap any floating bottle. A stranger's message is waiting.
+ </p>
+
+ <div class="bottle-area" id="bottleArea">
+  <div style="grid-column:1/-1">Loading bottles... 🌊</div>
+ </div>
+
+ <div class="panel">
+  <h2>Send your thought into the ocean</h2>
+  <select id="category">
+   <option value="general">General</option>
+   <option value="love">Love ❤️</option>
+   <option value="friendship">Friendship 🤝</option>
+   <option value="life">Life 🌱</option>
+   <option value="secret">Secret 🤫</option>
+   <option value="motivation">Motivation ✨</option>
+  </select>
+  <textarea id="content" maxlength="500"
+   placeholder="Write something you wish the world could hear..."></textarea>
+  <button class="action" id="sendBtn" onclick="sendMessage()">
+   Release your bottle 🍾
+  </button>
+  <button class="action" onclick="discoverBottle()">
+   Find a random bottle 🌊
+  </button>
+  <div id="status"></div>
+ </div>
 </section>
 
-<div class="container">
-
-<div class="card">
-<h2>💌 Release your bottle</h2>
-<p class="small">Share a thought anonymously with the world.</p>
-
-<select id="category">
-<option value="general">General</option>
-<option value="love">Love ❤️</option>
-<option value="friendship">Friendship 🤝</option>
-<option value="life">Life 🌱</option>
-<option value="secret">Secret 🤫</option>
-<option value="motivation">Motivation ✨</option>
-</select>
-
-<textarea id="thought" maxlength="500"
-placeholder="Dear stranger..."></textarea>
-
-<button id="sendBtn" onclick="sendMessage()">
-Release your bottle 🌊
-</button>
-<p id="status" class="small"></p>
-</div>
-
-<div class="card">
-<h2>🔍 Discover a bottle</h2>
-<p class="small">A stranger somewhere left you a message.</p>
-<div id="message">The ocean is waiting for you...</div>
-<button id="discoverBtn" onclick="discover()">
-Find a random bottle 🍾
-</button>
-<p id="discoverStatus" class="small"></p>
-</div>
-
+<div class="modal" id="messageModal" onclick="closeOutside(event)">
+ <div class="modal-card">
+  <div style="font-size:42px">🍾</div>
+  <h2>A message from a stranger</h2>
+  <p id="messageText"></p>
+  <p id="messageCategory"></p>
+  <button class="action" onclick="closeMessage()">Close</button>
+ </div>
 </div>
 
 <footer>
-Anonymous thoughts. Endless ocean. Human connections. ❤️
+ Anonymous thoughts. One ocean. A million stories. 🌍
 </footer>
 
 <script>
-const SUPABASE_URL="https://jncrixgmurttfudegcpb.supabase.co";
-const SUPABASE_KEY="sb_publishable_6fJotF1EoaaZzb9QeVeW8Q_24k0gj6I";
-const API=SUPABASE_URL+"/rest/v1/posts";
+const SUPABASE_URL = "https://jncrixgmurttfudegcpb.supabase.co";
+const SUPABASE_KEY = "sb_publishable_6fJotF1EoaaZzb9QeVeW8Q_24k0gj6I";
 
-async function request(path,options={}){
- const response=await fetch(API+path,{
-  ...options,
-  headers:{
-   "apikey":SUPABASE_KEY,
-   "Authorization":"Bearer "+SUPABASE_KEY,
-   "Content-Type":"application/json",
-   ...options.headers
-  }
- });
+const headers = {
+ "apikey": SUPABASE_KEY,
+ "Authorization": "Bearer " + SUPABASE_KEY,
+ "Content-Type": "application/json"
+};
 
- const body=await response.text();
+let messages = [];
 
- if(!response.ok){
-  throw new Error(body||("HTTP "+response.status));
+async function loadMessages(){
+ const area = document.getElementById("bottleArea");
+ try{
+  const response = await fetch(
+   SUPABASE_URL + "/rest/v1/posts?select=id,category,content&order=id.desc&limit=1000",
+   {headers:headers}
+  );
+  const body = await response.text();
+  if(!response.ok) throw new Error(body || "Could not load messages");
+  messages = body ? JSON.parse(body) : [];
+  renderBottles();
+ }catch(error){
+  area.innerHTML = '<div style="grid-column:1/-1">Could not load bottles. Please refresh the page.</div>';
+  console.error(error);
  }
+}
 
- return body ? JSON.parse(body) : null;
+function renderBottles(){
+ const area = document.getElementById("bottleArea");
+ area.innerHTML = "";
+ if(!messages.length){
+  area.innerHTML = '<div style="grid-column:1/-1">The ocean is waiting for its first messages. 🍾</div>';
+  return;
+ }
+ const count = Math.min(messages.length,12);
+ for(let i=0;i<count;i++){
+  const index = i;
+  const bottle = document.createElement("button");
+  bottle.className = "bottle";
+  bottle.type = "button";
+  bottle.textContent = "🍾";
+  bottle.setAttribute("aria-label","Open a message bottle");
+  bottle.onclick = () => openMessage(messages[index]);
+  area.appendChild(bottle);
+ }
+}
+
+function openMessage(message){
+ document.getElementById("messageText").textContent =
+  message.content || "A message from the ocean.";
+ document.getElementById("messageCategory").textContent =
+  "Category: " + (message.category || "general");
+ document.getElementById("messageModal").style.display = "flex";
+}
+
+function discoverBottle(){
+ if(!messages.length){
+  document.getElementById("status").textContent =
+   "No messages yet. Try again in a moment.";
+  return;
+ }
+ const random = messages[Math.floor(Math.random()*messages.length)];
+ openMessage(random);
+}
+
+function closeMessage(){
+ document.getElementById("messageModal").style.display = "none";
+}
+
+function closeOutside(event){
+ if(event.target.id === "messageModal") closeMessage();
 }
 
 async function sendMessage(){
- const box=document.getElementById("thought");
- const status=document.getElementById("status");
- const button=document.getElementById("sendBtn");
- const value=box.value.trim();
- const category=document.getElementById("category").value;
+ const content = document.getElementById("content").value.trim();
+ const category = document.getElementById("category").value;
+ const status = document.getElementById("status");
+ const button = document.getElementById("sendBtn");
 
- if(!value){
-  status.textContent="Write something first ❤️";
+ if(!content){
+  status.textContent = "Write a thought before releasing your bottle.";
   return;
  }
 
- button.disabled=true;
- status.textContent="Sending your bottle... 🌊";
+ button.disabled = true;
+ status.textContent = "Sending your bottle into the ocean... 🌊";
 
  try{
-  await request("",{
+  const response = await fetch(SUPABASE_URL + "/rest/v1/posts",{
    method:"POST",
-   headers:{"Prefer":"return=minimal"},
-   body:JSON.stringify({
-    category:category,
-    content:value
-   })
+   headers:{...headers,"Prefer":"return=minimal"},
+   body:JSON.stringify({category:category,content:content})
   });
+  const body = await response.text();
+  if(!response.ok) throw new Error(body || "Could not send message");
 
-  box.value="";
-  status.textContent="Your bottle has been released successfully! 🌍🍾";
-
+  document.getElementById("content").value = "";
+  status.textContent = "Your bottle has been released! 🍾";
+  await loadMessages();
  }catch(error){
   console.error(error);
-  status.textContent="Send failed: "+error.message;
+  status.textContent = "Could not send. Please try again.";
  }finally{
-  button.disabled=false;
+  button.disabled = false;
  }
 }
 
-async function discover(){
- const output=document.getElementById("message");
- const status=document.getElementById("discoverStatus");
- const button=document.getElementById("discoverBtn");
-
- button.disabled=true;
- output.textContent="Searching the ocean... 🌊";
- status.textContent="";
-
- try{
-  const rows=await request(
-   "?select=category,content&order=id.desc&limit=1000"
-  );
-
-  if(!rows||rows.length===0){
-   output.textContent="No bottles found yet. Be the first! 💌";
-   return;
-  }
-
-  const item=rows[Math.floor(Math.random()*rows.length)];
-
-  output.textContent=item.content||"An empty bottle...";
-  status.textContent="Category: "+(item.category||"General");
-
- }catch(error){
-  console.error(error);
-  output.textContent="Could not find bottles.";
-  status.textContent=error.message;
-
- }finally{
-  button.disabled=false;
- }
-}
+loadMessages();
 </script>
-
 </body>
 </html>
