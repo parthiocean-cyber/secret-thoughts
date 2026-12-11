@@ -1,37 +1,189 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#061629">
-<title>Secret Thoughts 💜 | Ocean of Thoughts</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Message in a Bottle 🌊</title>
 <style>
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:#061629;color:#fff;font-family:Georgia,'Times New Roman',serif;text-align:center}
-body:before{content:"";position:fixed;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(2,12,32,.24),rgba(2,16,35,.40) 48%,#061629 100%),url('ocean-scene.png') center top/cover no-repeat;transform:scale(1.015)}
-body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 38%,transparent 10%,rgba(1,9,25,.24) 85%)}
-.container{width:min(100% - 28px,920px);margin:auto;padding:34px 0 55px}.hero{padding:10px 10px 24px}.brand{font-size:clamp(40px,8vw,68px);font-style:italic;font-weight:bold;letter-spacing:-2px;color:#fff;text-shadow:0 0 10px #b76aff,0 0 28px #8e45ff,0 4px 20px #061629;margin:10px 0 8px}.brand span{color:#d6a5ff}.tagline{font-size:clamp(16px,3vw,21px);line-height:1.5;color:#f2f4ff;text-shadow:0 2px 8px #061629;margin:0 auto;max-width:600px}
-.panel{width:min(100%,620px);margin:20px auto;padding:22px 20px;border:1px solid rgba(183,230,255,.52);border-radius:24px;background:linear-gradient(145deg,rgba(12,52,85,.78),rgba(8,30,57,.70));box-shadow:0 14px 45px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.18);backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px)}h2{font-size:clamp(23px,4vw,30px);font-style:italic;margin:0 0 8px;text-shadow:0 2px 10px #061629}.sub{color:#dcecff;margin:0 0 16px;line-height:1.5;font-size:16px}
-.ocean-panel{margin-top:22px}.bottle-stage{height:112px;position:relative;display:flex;align-items:center;justify-content:center;gap:clamp(12px,5vw,48px);margin:6px 0 12px}.bottle{border:0;background:transparent;padding:0;width:65px;height:100px;cursor:pointer;filter:drop-shadow(0 8px 12px rgba(0,0,0,.35));animation:drift 4s ease-in-out infinite alternate;transition:filter .25s,scale .25s}.bottle:nth-child(2){animation-delay:-1.4s;transform:rotate(8deg)}.bottle:nth-child(3){animation-delay:-2.2s;transform:rotate(-8deg)}.bottle:hover{filter:drop-shadow(0 0 17px #b9f7ff);scale:1.12}.bottle svg{width:100%;height:100%}@keyframes drift{from{translate:0 5px;rotate:-7deg}to{translate:0 -12px;rotate:7deg}}
-.cta{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid rgba(255,255,255,.75);border-radius:999px;padding:14px 25px;background:linear-gradient(110deg,#ffe1a2,#f6c8f4 55%,#a9dfff);color:#17243e;font: bold 16px Arial,sans-serif;box-shadow:0 0 20px rgba(126,210,255,.45),0 5px 18px rgba(0,0,0,.25);cursor:pointer}.cta:active{transform:scale(.97)}.reveal{display:none;margin:20px auto 0;width:min(100%,620px);padding:25px 22px;border-radius:22px;background:linear-gradient(145deg,#fff8e9,#eee5ff);color:#28344b;box-shadow:0 15px 40px rgba(0,0,0,.35);animation:rise .45s ease}.reveal small{letter-spacing:2px;text-transform:uppercase;color:#8268aa}.reveal #message{font-size:21px;line-height:1.65;overflow-wrap:anywhere;margin:15px 0}.reveal .cta{margin-top:5px}@keyframes rise{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:none}}
-textarea{width:100%;min-height:125px;resize:vertical;border:1px solid rgba(186,225,255,.6);border-radius:15px;padding:16px;background:rgba(4,24,48,.62);color:white;font:16px Arial;outline:none}textarea::placeholder{color:#c1d3e7}textarea:focus{border-color:#d3b4ff;box-shadow:0 0 0 3px rgba(190,147,255,.15)}.share{margin-top:14px}.status{font:13px Arial;color:#c9eaff;margin:13px 0 0}.community{margin-top:35px}.posts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:18px}.post{padding:18px;text-align:left;border:1px solid rgba(174,220,255,.4);border-radius:17px;background:linear-gradient(145deg,rgba(18,57,86,.82),rgba(12,34,60,.83));box-shadow:0 8px 24px rgba(0,0,0,.22);color:#f1f5ff;line-height:1.6;overflow-wrap:anywhere;backdrop-filter:blur(8px)}.post:before{content:'💌  ANONYMOUS THOUGHT';display:block;color:#d9b8ff;font:11px Arial,sans-serif;letter-spacing:1px;margin-bottom:10px}.empty{grid-column:1/-1;color:#d8eaff;padding:15px}.footer{font:13px Arial;color:#b9cde1;margin-top:35px;text-shadow:0 2px 8px #061629}
-@media(max-width:560px){.container{padding-top:23px}.panel{padding:19px 15px}.bottle-stage{height:100px}.bottle{width:54px;height:85px}.posts{grid-template-columns:1fr}.brand{letter-spacing:-1.5px}body:before{background-position:56% top;background-size:auto 760px;background-repeat:no-repeat;background-color:#061629}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
-</style></head>
-<body><main class="container">
-<header class="hero"><h1 class="brand">Secret Thoughts <span>💜</span></h1><p class="tagline">A thousand strangers. A million untold stories.<br>Your identity stays private.</p></header>
-<section class="panel ocean-panel"><h2>🌊 Ocean of Thoughts</h2><p class="sub">Somewhere in this ocean, someone left a piece of their heart.</p><div class="bottle-stage" id="bottles" aria-label="Floating message bottles"></div><button class="cta" onclick="openRandom()">🍾 Discover a Secret ✨</button></section>
-<section class="reveal" id="reveal"><small>✦ A message from a stranger ✦</small><div id="message"></div><button class="cta" onclick="openRandom()">Open Another Bottle</button></section>
-<section class="panel"><h2>💌 Leave Your Thought</h2><p class="sub">Write freely. No names. No judgement.</p><textarea id="thought" maxlength="1000" placeholder="If nobody knew who you were, what would you say?"></textarea><br><button class="cta share" id="shareButton" onclick="shareThought()">Share anonymously 💜</button><p id="status" class="status">Connecting to the ocean...</p></section>
-<section class="community"><h2>Community Thoughts 💜</h2><p class="sub">Little pieces of strangers' hearts.</p><div id="posts" class="posts"></div></section>
-<footer class="footer">Made for the thoughts we never say out loud. 💜</footer>
-</main>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ color:white;
+ text-align:center;
+ min-height:100vh;
+ background:linear-gradient(180deg,#06172e,#075477,#00a6a6);
+ overflow-x:hidden;
+}
+header{padding:35px 15px 10px}
+h1{font-size:34px;margin-bottom:8px}
+.subtitle{color:#c5f7f5;font-size:15px}
+.ocean{
+ position:relative;
+ height:280px;
+ overflow:hidden;
+ background:linear-gradient(180deg,#087b9c,#003b68);
+ border-top:2px solid #55d9d1;
+ border-bottom:2px solid #55d9d1;
+ margin-top:20px;
+}
+.wave{
+ position:absolute;
+ width:200%;
+ height:100px;
+ left:-50%;
+ top:20px;
+ border-radius:45%;
+ background:rgba(100,235,225,.16);
+ animation:wave 9s linear infinite;
+}
+.wave.two{
+ top:60px;
+ animation-duration:13s;
+ background:rgba(255,255,255,.09);
+}
+@keyframes wave{
+ from{transform:rotate(0deg)}
+ to{transform:rotate(360deg)}
+}
+.bottle{
+ position:absolute;
+ font-size:38px;
+ cursor:pointer;
+ animation:float 4s ease-in-out infinite;
+}
+@keyframes float{
+ 0%,100%{transform:translateY(0) rotate(-10deg)}
+ 50%{transform:translateY(-22px) rotate(10deg)}
+}
+.b1{left:15%;top:90px}
+.b2{left:45%;top:150px;animation-delay:1s}
+.b3{left:75%;top:65px;animation-delay:2s}
+.b4{left:88%;top:180px;animation-delay:.5s}
+.container{
+ max-width:500px;
+ margin:25px auto;
+ padding:20px;
+}
+.card{
+ background:rgba(255,255,255,.12);
+ border:1px solid rgba(255,255,255,.25);
+ border-radius:20px;
+ padding:24px;
+ margin-bottom:20px;
+ backdrop-filter:blur(8px);
+}
+textarea{
+ width:100%;
+ min-height:115px;
+ padding:15px;
+ border-radius:12px;
+ border:none;
+ font-size:16px;
+ resize:vertical;
+ outline:none;
+}
+button{
+ background:#ffe49a;
+ color:#12334b;
+ border:0;
+ padding:14px 22px;
+ border-radius:30px;
+ font-size:15px;
+ font-weight:bold;
+ cursor:pointer;
+ margin-top:14px;
+}
+button:hover{background:white}
+#message{
+ min-height:75px;
+ padding:15px;
+ line-height:1.7;
+ font-size:18px;
+ color:#fff3c5;
+}
+.small{font-size:12px;color:#c9eeee}
+footer{padding:25px;color:#c8eeee;font-size:12px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🌊 Message in a Bottle</h1>
+<p class="subtitle">Somewhere in this ocean, someone is waiting to be heard.</p>
+</header>
+
+<section class="ocean">
+<div class="wave"></div>
+<div class="wave two"></div>
+<div class="bottle b1" onclick="discover()">🍾</div>
+<div class="bottle b2" onclick="discover()">🍾</div>
+<div class="bottle b3" onclick="discover()">🍾</div>
+<div class="bottle b4" onclick="discover()">🍾</div>
+</section>
+
+<div class="container">
+
+<div class="card">
+<h2>💌 Send a message</h2>
+<p class="small">Write something to a stranger anywhere in the world.</p>
+<textarea id="thought" maxlength="500" placeholder="Dear stranger..."></textarea>
+<br>
+<button onclick="sendMessage()">Release your bottle 🌊</button>
+<p id="status" class="small"></p>
+</div>
+
+<div class="card">
+<h2>🔍 Discover a bottle</h2>
+<p id="message">The ocean is full of untold stories...</p>
+<button onclick="discover()">Find a message 🍾</button>
+</div>
+
+</div>
+
+<footer>
+Anonymous thoughts. Endless ocean. Human connections. ❤️
+</footer>
+
 <script>
-const URL="https://jncrixgmurttfudegcpb.supabase.co";
-const KEY="sb_publishable_6fJotF1EoaaZzb9QeVeW8Q_24k0gj6I";
-const headers={apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json"};let messages=[];
-const bottleSVG=`<svg viewBox="0 0 80 120" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g" x1="0" x2="1"><stop stop-color="#fff" stop-opacity=".8"/><stop offset=".45" stop-color="#9deaff" stop-opacity=".2"/><stop offset="1" stop-color="#b6f6ff" stop-opacity=".65"/></linearGradient></defs><path d="M32 8h16v13c0 6 13 11 16 23l3 49q1 15-13 15H26q-14 0-13-15l3-49c3-12 16-17 16-23z" fill="url(#g)" stroke="#e7ffff" stroke-width="2"/><rect x="30" y="2" width="20" height="10" rx="3" fill="#bd8b50" stroke="#ffe0a9"/><path d="M22 49q18-5 36 0l1 36q-19 5-38 0z" fill="#f5dba8" opacity=".9"/><path d="M27 60h25M27 67h23M27 74h20" stroke="#a78c63" stroke-width="1.5" stroke-linecap="round"/><path d="M22 37q4-10 11-12" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/></svg>`;
-function showBottle(text){document.getElementById('message').textContent=text;const r=document.getElementById('reveal');r.style.display='block';r.scrollIntoView({behavior:'smooth',block:'center'});}
-function openRandom(){if(!messages.length){alert('No messages available yet. Be the first to share!');return;}const item=messages[Math.floor(Math.random()*messages.length)];showBottle(item.content);}
-function createBottles(){const box=document.getElementById('bottles');box.replaceChildren();if(!messages.length){box.innerHTML='<span style="color:#d8efff;font:14px Arial">Waiting for the first message… 💌</span>';return;}for(let i=0;i<Math.min(messages.length,3);i++){const b=document.createElement('button');b.className='bottle';b.type='button';b.innerHTML=bottleSVG;b.setAttribute('aria-label','Open a message bottle');b.onclick=()=>showBottle(messages[i].content);box.appendChild(b);}}
-async function loadPosts(){const status=document.getElementById('status'),box=document.getElementById('posts');try{const r=await fetch(URL+'/rest/v1/posts?select=content,created_at&order=created_at.desc&limit=50',{headers});if(!r.ok)throw Error('Load failed');const data=await r.json();messages=data;createBottles();box.replaceChildren();if(!data.length){box.innerHTML='<div class="empty">No thoughts yet. Be the first to share. 💜</div>';}data.forEach(item=>{const d=document.createElement('article');d.className='post';d.textContent=item.content;box.appendChild(d);});status.textContent='🟢 Ocean connected 💜';}catch(e){status.textContent='Unable to load thoughts. Please try again.';}}
-async function shareThought(){const input=document.getElementById('thought'),button=document.getElementById('shareButton'),status=document.getElementById('status'),value=input.value.trim();if(!value){alert('Write something first!');return;}button.disabled=true;status.textContent='Sending your thought into the ocean…';try{const r=await fetch(URL+'/rest/v1/posts',{method:'POST',headers:{...headers,Prefer:'return=minimal'},body:JSON.stringify({content:value,category:'General'})});if(!r.ok)throw Error('Submit failed');input.value='';document.getElementById('reveal').style.display='none';status.textContent='Your thought is floating into the ocean 💜';await loadPosts();}catch(e){status.textContent='Could not share. Please try again.';}finally{button.disabled=false;}}
-loadPosts();
-</script></body></html>
+const KEY="secret_bottle_messages";
+
+function getMessages(){
+ try{return JSON.parse(localStorage.getItem(KEY)||"[]")}
+ catch(e){return []}
+}
+
+function sendMessage(){
+ const box=document.getElementById("thought");
+ const value=box.value.trim();
+ const status=document.getElementById("status");
+
+ if(!value){
+ status.textContent="Write a message first ❤️";
+ return;
+ }
+
+ const messages=getMessages();
+ messages.push({text:value,date:Date.now()});
+ localStorage.setItem(KEY,JSON.stringify(messages));
+
+ box.value="";
+ status.textContent="Your bottle has been released! 🌊";
+}
+
+function discover(){
+ const messages=getMessages();
+ const output=document.getElementById("message");
+
+ if(!messages.length){
+ output.textContent="No bottles have arrived yet. Be the first to send one! 💌";
+ return;
+ }
+
+ const item=messages[Math.floor(Math.random()*messages.length)];
+ output.textContent=item.text;
+}
+</script>
+
+</body>
+</html>
